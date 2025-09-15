@@ -1,0 +1,113 @@
+---
+title: "P8105_hw1"
+output: github_document
+date: "2025-09-14"
+---
+
+# Problem 1
+```{r}
+# Use 'library()' to load "moderndive".
+library(moderndive)
+
+# Load the early_january_weather dataset.
+data("early_january_weather")
+
+# Name weather as this dataset
+weather <- early_january_weather
+
+# Use `summary` to find the variables and values of important variables.
+summary(weather)
+
+# Find the number of row and columns (the size of the dataset)
+nrow(weather)
+ncol(weather)
+
+# Find the the mean temperature
+mean(early_january_weather$temp, na.rm = TRUE)
+```
+### 1. The variables in this dataset are origin, year, month, day, hour, temp, dewp, humid, wind_dir, wind_speed, wind_gust, precip, pressure, visib, time_hour. The "temp" means tempreture, the "wind_speed" means the wind speed in mph, the "precip" means the precipitation in inches.
+### 2. The dataset has 358 rows and 15 columns.
+### 3. The mean temperature is 39.58212
+
+```{r}
+# Load ggplot2
+library(ggplot2)
+
+#  Use scatterplot
+plot1 <- ggplot(early_january_weather, aes(x = time_hour, y = temp, color = humid)) +
+  geom_point() +
+  labs(
+    title = "Temperature vs Time Hour (Colored by Humidity)",
+    x = "Time Hour",
+    y = "Temperature (°F)",
+    color = "Humidity (%)"
+  ) +
+  theme_minimal()
+
+
+plot1
+
+```
+### 4. From the scatter above, we can see that the temperature is generally on the rise, but it also varies throughout the day, so the points on the graph show a fluctuating trend.We can't specifically determine the relationship between humidity and temperature in the graph. Around January 10th to 14th, the humidity rose significantly.Before January 10th, the humidity is relatively high when the temperature is low.
+
+```{r}
+# Save plot to  project directory
+ggsave("temp_vs_time_scatterplot.png", plot = plot1, width = 7, height = 5, dpi = 300)
+```
+
+
+# Problem 2
+```{r}
+# a random sample of size 10 from a standard Normal distribution
+set.seed(123)  # Randomness reproducible number
+num <- rnorm(10)  # choose 10
+
+# a logical vector indicating whether elements of the sample are greater than 0
+log <- num > 0 # Generate random numbers from normal distribution
+
+# a character vector of length 10
+char <- letters[1:10] # Select first 10 characters
+
+
+# a factor vector of length 10, with 3 different factor “levels”
+fac <- factor(rep(c("A", "B", "C"), length.out = 10))
+
+# Set as a dataframe
+df <- data.frame(num, log, char, fac)
+df
+```
+
+```{r}
+mean(df$num)
+mean(df$log)
+mean(df$char)
+mean(df$fac)
+```
+
+### From the above, we see the mean of charater and factor doesn't work. Since charaters and factors are not numeric or logical.
+
+```{r}
+# loading the tidyverse and using the pull function.
+library(tidyverse)
+mean(df %>% pull(num))
+mean(df %>% pull(log))
+mean(df %>% pull(char))
+mean(df %>% pull(fac))
+```
+
+
+```{r}
+as.numeric(df$log)
+as.numeric(df$char)
+as.numeric(df$fac)
+```
+### We use `as.numeric()` to let the logical, character, and factor variables change to numeric.
+### From the results above, we can see the logic change to numeric for TRUE = 1 and FALSE = 0.
+### For character fails, because letters like "A","B" can’t be parsed as numbers.
+### For factor variabls, change them to 1,2,3 respectively in the order of levels from the first one to the last one. It is possible but misleading and meanless.
+
+### The logical variable numeric can calculate the mean. numeric has mathematical significance, and for logical variables, changing TRUE and FALSE to 1 and 0 still makes sense. Although Factor vector can also calculate mean after changing the type, the calculation result has no practical significance. However, character cannot calculate mean under any circumstances. 
+
+
+
+
